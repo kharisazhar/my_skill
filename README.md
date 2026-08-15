@@ -1,0 +1,166 @@
+# My Skill
+
+**My Skill** adalah platform berbagi konten praktik untuk siswa **SMK** (Sekolah Menengah Kejuruan) bidang teknik di Indonesia. Siswa bisa **membaca artikel** dan **menonton video** tutorial keterampilan praktis — mulai dari **membuat barang** hingga **perbaikan kendaraan & rumah**. Konten dibagi ke dalam tiga kategori (**Otomotif, Rumah, Kerajinan**) dan setiap konten berupa **artikel** (punya body) atau **video** (YouTube embed). Akses ke seluruh konten **mewajibkan register + login** terlebih dahulu (auth-gated).
+
+Ini adalah proyek tugas kuliah full-stack berbentuk **monorepo**: backend (API), web, dan mobile.
+
+---
+
+## Arsitektur
+
+```mermaid
+flowchart LR
+  subgraph Clients
+    W["Web (React + Vite)<br/>:5173"]
+    M["Mobile (React Native + Expo)"]
+  end
+  API["Express REST API<br/>:5050 (lokal macOS)<br/>JWT + bcrypt"]
+  DB[("MongoDB<br/>(Atlas / lokal)")]
+
+  W -- "HTTP / JSON<br/>Bearer token" --> API
+  M -- "HTTP / JSON<br/>Bearer token" --> API
+  API -- "Mongoose" --> DB
+```
+
+Web dan Mobile adalah **API client murni** — semua data (auth, konten, bookmark) berasal dari satu Express API yang terhubung ke MongoDB Atlas.
+
+---
+
+## Struktur Monorepo
+
+```
+my_skill/
+├── backend/            # Express + MongoDB Atlas REST API (JWT auth)
+│   └── src/
+│       ├── server.js         # app entry + route mounting
+│       ├── config/db.js      # koneksi Mongoose
+│       ├── models/           # User, Content
+│       ├── middleware/       # auth (JWT), error handlers
+│       ├── controllers/      # auth, content, bookmark
+│       ├── routes/           # /auth, /contents, /bookmarks
+│       ├── data/contents.js  # 9 seed content
+│       └── seed/seed.js      # DB seeder
+├── web/                # Vite + React SPA (client web)
+├── mobile/             # Expo + React Native (client mobile)
+├── docs/               # Dokumentasi (design, user flow, API, roadmap)
+└── README.md           # file ini
+```
+
+---
+
+## Cara Menjalankan (Local)
+
+Jalankan **backend dulu**, lalu web dan/atau mobile. Ketiganya berdiri sendiri.
+
+> **Catatan penting sebelum mulai:**
+> - **Node 20 wajib.** Mesin ini default Node 14 → jalankan `nvm use 20` di tiap folder sebelum `npm install`.
+> - **Backend memakai port 5050 di macOS**, bukan 5000. Port 5000 dipakai **AirPlay Receiver**. `server.js` membaca `process.env.PORT`, jadi cukup set `PORT=5050` di `backend/.env`.
+> - **Web** butuh `npm install --legacy-peer-deps` (peer-dependency Vite).
+> - Untuk deploy cloud, lihat [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Untuk alur end-to-end aplikasi, lihat [`docs/E2E-FLOW.md`](docs/E2E-FLOW.md).
+
+### 1. Backend (`/backend`)
+
+```bash
+cd backend
+nvm use 20                 # mesin ini default Node 14 — WAJIB switch dulu
+npm install
+cp env.example .env        # lalu isi MONGODB_URI, JWT_SECRET, PORT=5050
+npm run seed               # muat 9 konten contoh + 1 demo user
+npm run dev                # berjalan di http://localhost:5050
+```
+
+Isi `.env` minimal:
+
+```env
+# Opsi A — MongoDB Atlas (cloud, free tier)
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/myskill?retryWrites=true&w=majority
+# Opsi B — MongoDB lokal (Docker/Homebrew/mongod)
+# MONGODB_URI=mongodb://127.0.0.1:27017/myskill
+JWT_SECRET=ganti_dengan_string_acak_panjang
+PORT=5050
+```
+
+> **Pilih salah satu database:**
+> - **(A) Atlas** — buat cluster gratis di <https://www.mongodb.com/atlas> → Database Access (buat user) → Network Access (`0.0.0.0/0` untuk dev) → Connect → Drivers → salin string `mongodb+srv://.../myskill?...` ke `MONGODB_URI`. (Beberapa jaringan membatasi TLS Atlas — coba pakai hotspot bila gagal konek.)
+> - **(B) Lokal** — `mongodb://127.0.0.1:27017/myskill`. Cara tercepat menyalakan MongoDB lokal: `docker run -d -p 27017:27017 mongo` (atau via Homebrew / `mongod` yang diunduh).
+
+**Demo credentials** (setelah `npm run seed`):
+
+```
+email:    demo@myskill.id
+password: password123
+```
+
+### 2. Web (`/web`)
+
+```bash
+cd web
+nvm use 20
+npm install --legacy-peer-deps    # flag wajib (peer-dependency Vite)
+cp env.example .env               # set VITE_API_URL=http://localhost:5050
+npm run dev                       # berjalan di http://localhost:5173
+```
+
+`web/.env`:
+
+```env
+VITE_API_URL=http://localhost:5050
+```
+
+### 3. Mobile (`/mobile`)
+
+```bash
+cd mobile
+nvm use 20
+npm install
+# HP fisik tidak bisa pakai localhost — set expo.extra.apiUrl di app.json
+# ke LAN IP komputer + port 5050, mis. "http://192.168.1.10:5050".
+# Cari LAN IP: macOS `ipconfig getifaddr en0` | Windows `ipconfig` | Linux `hostname -I`
+npx expo start                    # scan QR dengan Expo Go
+```
+
+> Di HP fisik, `localhost` merujuk ke HP itu sendiri — bukan komputermu. Gunakan **LAN IP** komputer (mis. `http://192.168.1.10:5050`), dan pastikan HP + komputer berada di **Wi-Fi yang sama**.
+
+---
+
+## Links & Hosting
+
+| Item                | URL                                                                 |
+| ------------------- | ------------------------------------------------------------------- |
+| Figma design        | <https://www.figma.com/design/cFgqxhuyA0O4K8Xp2qlZVG>               |
+| Web (deploy)        | _TODO — isi setelah deploy (mis. Vercel/Netlify)_                   |
+| Backend (deploy)    | _TODO — isi setelah deploy (mis. Render/Railway)_                   |
+| APK download        | _TODO — isi link APK / Expo build_                                  |
+| Expo QR / dev link  | _TODO — tampil di terminal saat `npx expo start`_                   |
+
+---
+
+## Deliverables & Rubric Checklist
+
+| Bobot | Item                          | Deliverable                                        | Status         |
+| ----: | ----------------------------- | -------------------------------------------------- | -------------- |
+|  10%  | Figma UI/UX                   | File Figma (6 layar mobile + komponen)             | In progress    |
+|  15%  | Web ≥ 4 halaman               | Source `web/` runnable + deploy URL                | In progress    |
+|  15%  | Mobile ≥ 4 halaman            | Source `mobile/` + APK / Expo QR                   | In progress    |
+|  15%  | Server + Database             | Source `backend/` + MongoDB Atlas                  | Done (butuh URI)|
+|   —   | Dokumentasi                   | Flow, link Figma & hosting, screenshot             | This           |
+
+Detail status per item ada di [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+---
+
+## Dokumentasi
+
+- [`docs/DESIGN.md`](docs/DESIGN.md) — design system (warna, tipografi, komponen, 6 layar).
+- [`docs/E2E-FLOW.md`](docs/E2E-FLOW.md) — alur end-to-end (user journey + alur teknis + peran komponen).
+- [`docs/USER-FLOW.md`](docs/USER-FLOW.md) — alur pengguna auth-gated + diagram.
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — panduan deploy cloud (Railway, Vercel, Atlas, Expo/EAS).
+- [`docs/API.md`](docs/API.md) — referensi endpoint API lengkap.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — status board & langkah berikutnya.
+- [`backend/README.md`](backend/README.md) — setup detail backend.
+
+---
+
+## Stack
+
+React (Vite) · React Native (Expo) · Node.js + Express 4 · MongoDB Atlas + Mongoose 8 · Auth JWT + bcryptjs · Font Plus Jakarta Sans.

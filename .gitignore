@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!env.example
+
+# Local MongoDB (large binary + data, ~250MB)
+.local-mongo/
+
+# Build artifacts
+**/dist/
+web/dist/
+
+# Expo / React Native
+.expo/
+**/.expo/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Test / coverage
+coverage/
+
+# Vercel
+.vercel/
