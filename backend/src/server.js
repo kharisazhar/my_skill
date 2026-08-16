@@ -50,8 +50,10 @@ const PORT = process.env.PORT || 5000;
 
 connectDB()
   .then(() => {
-    app.listen(PORT, () => {
-      console.log(`🚀 My Skill API running on http://localhost:${PORT}`);
+    // Bind to 0.0.0.0 so container platforms (Railway, Render, etc.) can route
+    // to the app over IPv4 — Node's default host binds IPv6-only and 502s there.
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 My Skill API running on port ${PORT}`);
     });
   })
   .catch((err) => {
