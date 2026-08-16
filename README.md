@@ -128,22 +128,23 @@ npx expo start                    # scan QR dengan Expo Go
 | Item                | URL                                                                 |
 | ------------------- | ------------------------------------------------------------------- |
 | Figma design        | <https://www.figma.com/design/cFgqxhuyA0O4K8Xp2qlZVG>               |
-| Web (deploy)        | _TODO — isi setelah deploy (mis. Vercel/Netlify)_                   |
-| Backend (deploy)    | _TODO — isi setelah deploy (mis. Render/Railway)_                   |
-| APK download        | _TODO — isi link APK / Expo build_                                  |
-| Expo QR / dev link  | _TODO — tampil di terminal saat `npx expo start`_                   |
+| Web (live)          | <https://my-skill-henna.vercel.app>                                 |
+| Backend API (live)  | <https://myskill-production.up.railway.app>                         |
+| Database            | MongoDB Atlas — database `myskill` (seeded: 9 konten + demo user)   |
+| Mobile (Expo Go)    | `cd mobile && npx expo start` → scan QR (app terhubung ke API cloud) |
+| Expo project        | <https://expo.dev/accounts/kharisazhar/projects/my-skill>           |
 
 ---
 
 ## Deliverables & Rubric Checklist
 
-| Bobot | Item                          | Deliverable                                        | Status         |
-| ----: | ----------------------------- | -------------------------------------------------- | -------------- |
-|  10%  | Figma UI/UX                   | File Figma (6 layar mobile + komponen)             | In progress    |
-|  15%  | Web ≥ 4 halaman               | Source `web/` runnable + deploy URL                | In progress    |
-|  15%  | Mobile ≥ 4 halaman            | Source `mobile/` + APK / Expo QR                   | In progress    |
-|  15%  | Server + Database             | Source `backend/` + MongoDB Atlas                  | Done (butuh URI)|
-|   —   | Dokumentasi                   | Flow, link Figma & hosting, screenshot             | This           |
+| Bobot | Item              | Deliverable                                                                                   | Status               |
+| ----: | ----------------- | --------------------------------------------------------------------------------------------- | -------------------- |
+|  10%  | Figma UI/UX       | Design system + komponen + 3 layar (Register/Login/Home); Detail/Bookmarks/Profil dilanjutkan manual | ✅ (sebagian manual) |
+|  15%  | Web ≥ 4 halaman   | 6 halaman, **live** di Vercel → <https://my-skill-henna.vercel.app>                            | ✅ Done              |
+|  15%  | Mobile ≥ 4 halaman| 6 layar, Expo Go (`npx expo start` → QR), terhubung API cloud                                  | ✅ Done              |
+|  15%  | Server + Database | Express + MongoDB Atlas, **live** di Railway → <https://myskill-production.up.railway.app>     | ✅ Done              |
+|   —   | Dokumentasi       | README + `docs/` (design, E2E flow, API, deployment, submission)                              | ✅ Done              |
 
 Detail status per item ada di [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
@@ -157,6 +158,7 @@ Detail status per item ada di [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — panduan deploy cloud (Railway, Vercel, Atlas, Expo/EAS).
 - [`docs/API.md`](docs/API.md) — referensi endpoint API lengkap.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — status board & langkah berikutnya.
+- [`docs/SUBMISSION.md`](docs/SUBMISSION.md) — ringkasan submission (link live, kredensial demo, checklist rubrik).
 - [`backend/README.md`](backend/README.md) — setup detail backend.
 
 ---
