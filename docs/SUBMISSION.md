@@ -12,6 +12,7 @@ Ringkasan deliverable **My Skill** (platform konten praktik SMK) beserta link li
 | **Backend API (live)** | https://myskill-production.up.railway.app |
 | **Figma (UI/UX)** | https://www.figma.com/design/cFgqxhuyA0O4K8Xp2qlZVG |
 | **Repository** | https://github.com/kharisazhar/my_skill |
+| **Mobile APK (install)** | https://expo.dev/accounts/kharisazhar/projects/my-skill/builds/cffa67ab-3306-4e13-8f7a-2823eb081dd9 |
 | **Expo project (mobile)** | https://expo.dev/accounts/kharisazhar/projects/my-skill |
 | **Database** | MongoDB Atlas — database `myskill` (koleksi `users`, `contents`) |
 
@@ -39,7 +40,7 @@ password: password123
 ### 15% — Mobile ≥ 4 halaman
 - 6 layar (Expo + React Native): Register, Login, Home, Detail, Bookmarks, Profile. Bottom-tab (Beranda/Bookmark/Profil), token di `AsyncStorage`, video via WebView YouTube.
 - Terhubung ke **API cloud** (Railway), jadi jalan di mana saja.
-- **Verifikasi:** `cd mobile && nvm use 20 && npm install && npx expo start` → scan QR pakai **Expo Go** (HP + komputer satu Wi-Fi). *(APK opsional via `eas build -p android --profile preview`.)*
+- **Verifikasi:** install **APK** (link di atas) langsung di Android, ATAU `cd mobile && nvm use 20 && npm install && npx expo start` → scan QR pakai **Expo Go** (HP + komputer satu Wi-Fi).
 
 ### 15% — Server + Database
 - Express + MongoDB Atlas (Mongoose), auth **JWT + bcrypt**, semua route konten terproteksi.

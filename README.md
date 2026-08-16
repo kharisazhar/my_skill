@@ -131,6 +131,8 @@ npx expo start                    # scan QR dengan Expo Go
 | Web (live)          | <https://my-skill-henna.vercel.app>                                 |
 | Backend API (live)  | <https://myskill-production.up.railway.app>                         |
 | Database            | MongoDB Atlas — database `myskill` (seeded: 9 konten + demo user)   |
+| Mobile APK (install)| <https://expo.dev/accounts/kharisazhar/projects/my-skill/builds/cffa67ab-3306-4e13-8f7a-2823eb081dd9> |
+| Mobile APK (direct) | <https://expo.dev/artifacts/eas/YH-8PUm7J1dvyQaQKXNJTp7xPAAd9xM_C9dej7XB7kk.apk> |
 | Mobile (Expo Go)    | `cd mobile && npx expo start` → scan QR (app terhubung ke API cloud) |
 | Expo project        | <https://expo.dev/accounts/kharisazhar/projects/my-skill>           |
 
@@ -142,7 +144,7 @@ npx expo start                    # scan QR dengan Expo Go
 | ----: | ----------------- | --------------------------------------------------------------------------------------------- | -------------------- |
 |  10%  | Figma UI/UX       | Design system + komponen + **6 layar lengkap** (Register, Login, Home, Detail, Bookmarks, Profile) | ✅ Done |
 |  15%  | Web ≥ 4 halaman   | 6 halaman, **live** di Vercel → <https://my-skill-henna.vercel.app>                            | ✅ Done              |
-|  15%  | Mobile ≥ 4 halaman| 6 layar, Expo Go (`npx expo start` → QR), terhubung API cloud                                  | ✅ Done              |
+|  15%  | Mobile ≥ 4 halaman| 6 layar; **APK** (EAS build) + Expo Go, terhubung API cloud                                    | ✅ Done              |
 |  15%  | Server + Database | Express + MongoDB Atlas, **live** di Railway → <https://myskill-production.up.railway.app>     | ✅ Done              |
 |   —   | Dokumentasi       | README + `docs/` (design, E2E flow, API, deployment, submission)                              | ✅ Done              |
 
