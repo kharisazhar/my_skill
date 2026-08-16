@@ -2,11 +2,14 @@
   "expo": {
     "name": "My Skill",
     "slug": "my-skill",
+    "owner": "kharisazhar",
     "scheme": "myskill",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "id.myskill.mobile"
@@ -19,7 +22,10 @@
     },
     "extra": {
       "//": "apiUrl = deployed backend so the app works anywhere. For local dev against a LAN backend, set it to http://<YOUR-LAN-IP>:5050 instead.",
-      "apiUrl": "https://myskill-production.up.railway.app"
+      "apiUrl": "https://myskill-production.up.railway.app",
+      "eas": {
+        "projectId": "02ac09d0-31f2-4bf7-8728-5b1df513beab"
+      }
     }
   }
 }
