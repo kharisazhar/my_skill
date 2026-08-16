@@ -28,7 +28,7 @@ password: password123
 
 ### 10% — Figma UI/UX
 - Design system lengkap: 25 token warna, skala spacing/radius, 10 text style (Plus Jakarta Sans), 8 komponen (Button, Input, CategoryChip, CategoryTag, ContentCard[Article/Video], BottomTabBar, SearchBar, Avatar).
-- Layar selesai: **Register, Login, Home**. Layar **Detail, Bookmarks, Profile** dilanjutkan manual memakai komponen yang sama.
+- **6 layar lengkap**: Register, Login, Home, Detail, Bookmarks, Profile — semuanya memakai design system & komponen yang sama.
 - **Verifikasi:** buka link Figma.
 
 ### 15% — Web ≥ 4 halaman

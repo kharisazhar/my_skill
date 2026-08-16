@@ -59,8 +59,8 @@ Legenda: **Done** ✅ · **In progress** 🚧 · **Todo** ⬜
 
 | Kebutuhan                         | Untuk apa                                     | Status |
 | --------------------------------- | --------------------------------------------- | :----: |
-| **MongoDB Atlas connection URI**  | Menjalankan backend + seed data               | ⬜     |
-| **JWT secret** (string acak)      | Menandatangani token di `.env`                | ⬜     |
-| **Figma plan upgrade** (bila perlu) | Menyelesaikan 3 layar tersisa                 | ⬜     |
-| **Hosting** (opsional)            | Web deploy URL, backend deploy URL, APK link  | ⬜     |
-| **LAN IP komputer**               | `expo.extra.apiUrl` agar HP fisik konek       | ⬜     |
+| **MongoDB Atlas connection URI**  | Menjalankan backend + seed data               | ✅     |
+| **JWT secret** (string acak)      | Menandatangani token di `.env`                | ✅     |
+| **Figma** (6 layar)               | Semua layar selesai (dibuat manual)           | ✅     |
+| **Hosting**                       | Web (Vercel) + backend (Railway) — live       | ✅     |
+| **LAN IP komputer**               | `expo.extra.apiUrl` agar HP fisik konek       | ✅     |

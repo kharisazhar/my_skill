@@ -4,7 +4,7 @@ Tema visual: **vibrant & energetic** — cerah, muda, dan bersemangat, cocok unt
 
 **Figma:** <https://www.figma.com/design/cFgqxhuyA0O4K8Xp2qlZVG>
 
-> **Status Figma:** 3 dari 6 layar sudah selesai — **Register, Login, Home**. Sedang difinalisasi — **Detail, Bookmarks, Profile**.
+> **Status Figma:** 6 dari 6 layar selesai — Register, Login, Home, Detail, Bookmarks, Profile.
 
 ---
 

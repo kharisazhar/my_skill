@@ -140,7 +140,7 @@ npx expo start                    # scan QR dengan Expo Go
 
 | Bobot | Item              | Deliverable                                                                                   | Status               |
 | ----: | ----------------- | --------------------------------------------------------------------------------------------- | -------------------- |
-|  10%  | Figma UI/UX       | Design system + komponen + 3 layar (Register/Login/Home); Detail/Bookmarks/Profil dilanjutkan manual | ✅ (sebagian manual) |
+|  10%  | Figma UI/UX       | Design system + komponen + **6 layar lengkap** (Register, Login, Home, Detail, Bookmarks, Profile) | ✅ Done |
 |  15%  | Web ≥ 4 halaman   | 6 halaman, **live** di Vercel → <https://my-skill-henna.vercel.app>                            | ✅ Done              |
 |  15%  | Mobile ≥ 4 halaman| 6 layar, Expo Go (`npx expo start` → QR), terhubung API cloud                                  | ✅ Done              |
 |  15%  | Server + Database | Express + MongoDB Atlas, **live** di Railway → <https://myskill-production.up.railway.app>     | ✅ Done              |
