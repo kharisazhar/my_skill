@@ -8,6 +8,8 @@ const authRoutes = require('./routes/authRoutes');
 const contentRoutes = require('./routes/contentRoutes');
 const bookmarkRoutes = require('./routes/bookmarkRoutes');
 const { notFound, errorHandler } = require('./middleware/error');
+const swaggerUi = require('swagger-ui-express');
+const openapiSpec = require('./docs/openapi');
 
 const app = express();
 
@@ -30,11 +32,15 @@ app.get('/', (req, res) => {
   res.json({
     name: 'My Skill API',
     status: 'ok',
-    docs: '/api/health',
+    docs: '/api/docs',
     time: new Date().toISOString(),
   });
 });
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+
+// ── API docs (Swagger UI) ─────────────────────────────────────
+app.get('/api/openapi.json', (req, res) => res.json(openapiSpec));
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapiSpec, { customSiteTitle: 'My Skill API — Docs' }));
 
 // ── Routes ────────────────────────────────────────────────────
 app.use('/api/auth', authRoutes);

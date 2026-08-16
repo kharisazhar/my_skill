@@ -10,6 +10,7 @@ Ringkasan deliverable **My Skill** (platform konten praktik SMK) beserta link li
 | --- | --- |
 | **Web (live)** | https://my-skill-henna.vercel.app |
 | **Backend API (live)** | https://myskill-production.up.railway.app |
+| **Swagger / API Docs** | https://myskill-production.up.railway.app/api/docs |
 | **Figma (UI/UX)** | https://www.figma.com/design/cFgqxhuyA0O4K8Xp2qlZVG |
 | **Repository** | https://github.com/kharisazhar/my_skill |
 | **Mobile APK (install)** | https://expo.dev/accounts/kharisazhar/projects/my-skill/builds/cffa67ab-3306-4e13-8f7a-2823eb081dd9 |
